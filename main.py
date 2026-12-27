@@ -1,26 +1,24 @@
-"""A smoke detector reviews dinner."""
+"""A smoke detector leaves a one-star restaurant review."""
 
-import os
 from pathlib import Path
 
 LINE = (
-    "One star: the chef served the chicken so blackened I filed it "
-    "under arson and still had to sing the alarm solo."
+    "One star: the chicken arrived so blackened I reported arson, "
+    "sang the alarm solo, and the chef still asked if I wanted it medium-rare."
 )
+MAX_CHARS = 180
 
 
-def write_entry() -> Path:
-    assert LINE and LINE.strip() == LINE
-    assert LINE.count("\n") == 0
-    assert len(LINE) <= 180, len(LINE)
+def main() -> None:
+    assert LINE.strip() == LINE, "line must not have surrounding whitespace"
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert len(LINE) <= MAX_CHARS, f"line is {len(LINE)} chars, over {MAX_CHARS}"
 
-    target = Path("/output") if os.path.isdir("/output") else Path("output")
-    target.mkdir(parents=True, exist_ok=True)
-    destination = target / "entry.txt"
-    destination.write_text(LINE + "\n", encoding="utf-8")
-    return destination
+    output_dir = Path("/output") if Path("/output").exists() else Path("output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(f"{LINE} ({len(LINE)}/{MAX_CHARS} chars)")
 
 
 if __name__ == "__main__":
-    write_entry()
-    print(f"{LINE} ({len(LINE)} chars)")
+    main()
